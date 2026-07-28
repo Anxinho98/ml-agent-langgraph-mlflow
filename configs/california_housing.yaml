@@ -1,0 +1,43 @@
+dataset:
+  name: california_housing
+  source: sklearn          # "sklearn" o "csv"
+  path: null                # solo se usa si source: csv
+  target_column: MedHouseVal
+  problem_type: regression   # "regression" o "classification"
+
+preprocessing:
+  numeric_features:
+    - MedInc
+    - HouseAge
+    - AveRooms
+    - AveBedrms
+    - Population
+    - AveOccup
+    - Latitude
+    - Longitude
+  categorical_features: []
+  test_size: 0.2
+  val_size: 0.2
+  random_state: 42
+
+model:
+  type: random_forest
+  param_grid:
+    n_estimators: [100, 200]
+    max_depth: [10, 20, null]
+
+decision:
+  metric: rmse
+  threshold: 0.6
+  direction: minimize   # "minimize" para rmse/mae, "maximize" para accuracy/f1
+
+mlflow:
+  tracking_uri: http://localhost:5000   # o tu URL de ngrok si tracking desde Colab
+  experiment_name: agent_models
+  registered_model_name: california_housing_rf
+
+llm:
+  enabled: true
+  provider: ollama
+  model: llama3.2
+  host: http://localhost:11434

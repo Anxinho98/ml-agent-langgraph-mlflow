@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+.venv/
+venv/
+*.egg-info/
+mlflow_ngrok_logs/
+mlruns/
+mlartifacts/
+test_data*.csv
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+.env
